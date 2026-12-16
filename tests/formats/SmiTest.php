@@ -242,4 +242,21 @@ class SmiTest extends TestCase {
             ->add(3740.5, 3742.5, ['Very good, Lieutenant.']);
     }
 
+    public function testDoNotStripHtmlTags()
+    {
+        $content = '<SAMI>
+<BODY>
+<SYNC start="1000"><P class="ENCC">hello <b>world</b></P></SYNC>
+<SYNC start="3000"><P class="ENCC">another <i>line</i></P></SYNC>
+</BODY>
+</SAMI>';
+
+        $stripped = (new Subtitles())->loadFromString($content)->getInternalFormat();
+        $this->assertSame('hello world', $stripped[0]['lines'][0]);
+
+        $kept = (new Subtitles())->doNotStripHtmlTags()->loadFromString($content)->getInternalFormat();
+        $this->assertSame('hello <b>world</b>', $kept[0]['lines'][0]);
+        $this->assertSame('another <i>line</i>', $kept[1]['lines'][0]);
+    }
+
 }

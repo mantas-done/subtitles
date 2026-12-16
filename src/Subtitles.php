@@ -26,7 +26,7 @@ use Done\Subtitles\Code\Exceptions\UserException;
 use Done\Subtitles\Code\Helpers;
 
 /**
- * @phpstan-type Options array{strict?: bool, output_format?: string, fps?: float, ndf?: bool}
+ * @phpstan-type Options array{strict?: bool, output_format?: string, fps?: float, ndf?: bool, do_not_strip_html_tags?: bool}
  */
 class Subtitles
 {
@@ -36,6 +36,8 @@ class Subtitles
     protected array $internal_format; // data in internal format (when file is converted)
 
     protected ConverterContract $converter;
+
+    protected bool $do_not_strip_html_tags = false;
 
     // parsing uses ~2KB of memory per line, bigger files exhaust the memory limit
     public const MAX_LINES = 100000;
@@ -243,6 +245,16 @@ class Subtitles
         return $this;
     }
 
+    /**
+     * Do not remove HTML tags from the text when parsing subtitle files
+     */
+    public function doNotStripHtmlTags(): self
+    {
+        $this->do_not_strip_html_tags = true;
+
+        return $this;
+    }
+
     // -------------------------------------- private ------------------------------------------------------------------
 
     protected function sortInternalFormat(): void
@@ -298,7 +310,7 @@ class Subtitles
         $this->input = $modified_string;
 
         $input_converter = Helpers::getConverterByFileContent($this->formats, $this->input, $string);
-        $internal_format = $input_converter->fileContentToInternalFormat($this->input, $string, $strict);
+        $internal_format = $input_converter->fileContentToInternalFormat($this->input, $string, $strict, ['do_not_strip_html_tags' => $this->do_not_strip_html_tags]);
 
         // remove empty lines
         foreach ($internal_format as $k => $row) {
