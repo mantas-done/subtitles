@@ -18,7 +18,7 @@ class TtmlConverter implements ConverterContract
     }
 
     /** @throws UserException */
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         libxml_use_internal_errors(true);
         $dom = new \DOMDocument();
