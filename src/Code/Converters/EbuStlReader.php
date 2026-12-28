@@ -16,12 +16,14 @@ class EbuStlReader implements ConverterContract
      *
      * @param string $file_content      Content of file that will be converted
      * @return array                    Internal format
+     *
+     * @throws UserException
      */
     public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
     {
         $fps = substr($original_file_content, 6, 2);
         if (!is_numeric($fps)) {
-            throw new \Exception('unknown fps: ' . $fps);
+            throw new UserException('unknown fps: ' . $fps);
         }
 
         $packets = str_split($original_file_content, 128);
