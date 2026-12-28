@@ -19,7 +19,7 @@ class SmiConverter implements ConverterContract
      *
      * @throws UserException
      */
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         $internal_format = []; // array - where file content will be stored
 
@@ -76,7 +76,14 @@ class SmiConverter implements ConverterContract
                     $line = str_replace("&amp;nbsp", '', $line); // somebody didn't have semicolon at the end of &nbsp
                     $line = trim($line);
                     $lines = explode('<br>', $line);
-                    $lines = array_map('strip_tags', $lines);
+                    if (empty($options['do_not_strip_html_tags'])) {
+                        $lines = array_map('strip_tags', $lines);
+                    } else {
+                        // the node was re-serialized above: drop only its <p> wrapper, keep the inline markup
+                        $lines[0] = preg_replace('/^<p(\s[^>]*)?>/i', '', $lines[0]) ?? $lines[0];
+                        $last_key = count($lines) - 1;
+                        $lines[$last_key] = preg_replace('/<\/p>$/i', '', $lines[$last_key]) ?? $lines[$last_key];
+                    }
                     $lines = array_map('trim', $lines);
                     break;
                 }

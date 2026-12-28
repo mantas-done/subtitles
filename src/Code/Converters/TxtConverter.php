@@ -34,7 +34,7 @@ class TxtConverter implements ConverterContract
         return true;
     }
 
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         // just text lines
         // timestamps on the same line

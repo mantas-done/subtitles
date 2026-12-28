@@ -14,7 +14,7 @@ class RtfReader implements ConverterContract
     }
 
     /** @throws UserException */
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         // https://stackoverflow.com/a/63029792/4126621
         $text = preg_replace("/(\{.*\})|}|(\\\\(?!')\S+)/m", '', $original_file_content);

@@ -36,7 +36,7 @@ class LrcConverter implements ConverterContract
         return $inline_text_line_count >= $timestamp_line_count * 0.5;
     }
 
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         $timestamp_offset = self::timestampsOffset($file_content);
         $lines = explode("\n", $file_content);

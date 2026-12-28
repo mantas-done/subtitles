@@ -81,6 +81,13 @@ Senator, we're making our final approach
 $subtitles = (new Subtitles())->loadFromString($string);
 ```
 
+Keep HTML tags when parsing
+
+By default, HTML tags are removed from the text while parsing. To keep them:
+```php
+$subtitles = (new Subtitles())->doNotStripHtmlTags()->loadFromString($string);
+```
+
 Save subtitles to file
 ```php
 $subtitles->save('subtitler.vtt');

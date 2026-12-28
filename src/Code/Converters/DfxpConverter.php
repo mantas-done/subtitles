@@ -15,7 +15,7 @@ class DfxpConverter implements ConverterContract
     }
 
     /** @throws UserException */
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         return (new TtmlConverter())->fileContentToInternalFormat($file_content, '', $strict);
     }

@@ -422,4 +422,35 @@ TEXT;
         $this->assertEquals('c', $actual[2]['lines'][0]);
         $this->assertEquals('d', $actual[3]['lines'][0]);
     }
+
+    public function testDoNotStripHtmlTags()
+    {
+        $content = file_get_contents('./tests/files/vtt_with_html.vtt');
+
+        $stripped = (new Subtitles())->loadFromString($content)->getInternalFormat();
+        $this->assertStringNotContainsString('<i', $stripped[0]['lines'][0]);
+
+        $kept = (new Subtitles())->doNotStripHtmlTags()->loadFromString($content)->getInternalFormat();
+        $this->assertStringContainsString('<i.foreignphrase>', $kept[0]['lines'][0]);
+        $this->assertStringContainsString('<lang en>playground</lang>', $kept[0]['lines'][0]);
+
+        $result = (new Subtitles())->doNotStripHtmlTags()->loadFromString($content)->content('vtt');
+        $this->assertStringContainsString('<i.foreignphrase><lang en>playground</lang></i>', $result);
+    }
+
+    public function testDoNotStripHtmlTagsKeepsSpeakerSeparate()
+    {
+        $content = "WEBVTT
+
+00:00:09.000 --> 00:00:11.000
+<v Bob>hello <b>world</b></v>
+";
+
+        $internal = (new Subtitles())->doNotStripHtmlTags()->loadFromString($content)->getInternalFormat();
+        $this->assertSame('hello <b>world</b>', $internal[0]['lines'][0]);
+        $this->assertSame('Bob', $internal[0]['vtt']['speakers'][0]);
+
+        $result = (new Subtitles())->doNotStripHtmlTags()->loadFromString($content)->content('vtt');
+        $this->assertStringContainsString('<v Bob>hello <b>world</b></v>', $result);
+    }
 }

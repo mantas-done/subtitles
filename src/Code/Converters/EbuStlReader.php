@@ -19,7 +19,7 @@ class EbuStlReader implements ConverterContract
      *
      * @throws UserException
      */
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         $fps = substr($original_file_content, 6, 2);
         if (!is_numeric($fps)) {

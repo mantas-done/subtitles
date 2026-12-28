@@ -12,7 +12,7 @@ class TxtQuickTimeConverter implements ConverterContract
 
     private static $fps = 23;
 
-    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict): array
+    public function fileContentToInternalFormat(string $file_content, string $original_file_content, bool $strict, array $options = []): array
     {
         $internal_format = [];
 
