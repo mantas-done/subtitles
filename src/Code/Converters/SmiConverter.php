@@ -173,13 +173,14 @@ class SmiConverter implements ConverterContract
      * @param $format_time
      *
      * @return float
+     *
+     * @throws UserException
      */
     protected static function timeToInternal($format_time)
     {
         $format_time = str_replace('ms', '', $format_time);
         if (!is_numeric($format_time)) {
-            var_dump($format_time);
-            throw new \Exception('Not numeric: ' . $format_time);
+            throw new UserException('Not numeric: ' . $format_time);
         }
         $time = $format_time / 1000;
         if ($time < 0) {

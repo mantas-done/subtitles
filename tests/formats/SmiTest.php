@@ -228,6 +228,31 @@ class SmiTest extends TestCase {
         ')->getInternalFormat();
     }
 
+    public function testNonNumericTimeThrowsUserExceptionWithoutDebugOutput()
+    {
+        $content = '
+<SAMI>
+<BODY>
+<SYNC Start="&lt;b&gt;x&lt;/b&gt;"><P Class=ENUSCC>hello</P></SYNC>
+</BODY>
+</SAMI>
+        ';
+
+        ob_start();
+        $exception = null;
+        try {
+            (new Subtitles())->loadFromString($content)->getInternalFormat();
+        } catch (\Throwable $e) {
+            $exception = $e;
+        }
+        $output = ob_get_clean();
+
+        // the start time is not a number: the file content must not be printed to the output (no leftover var_dump)
+        $this->assertSame('', $output);
+        // and it must be a UserException so the caller can show a clean message instead of an error page
+        $this->assertInstanceOf(UserException::class, $exception);
+    }
+
     // ---------------------------------- private ----------------------------------------------------------------------
 
     private static function fileContent()
